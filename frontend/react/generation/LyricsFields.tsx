@@ -4,6 +4,7 @@ import { useI18n } from "../i18n";
 import { VOCAL_LANGUAGES, type FormValues } from "./form-state";
 import { isInstrumentalLyrics, isInstrumentalMode, type LyricsMode } from "./lyrics-mode";
 import { lyricsFormat } from "./lyrics-format";
+import { appendStructure, structureTags, type StructureKey } from "./song-structure";
 import "./lyrics-fields.css";
 
 export type LyricValues = Pick<FormValues, "lyrics" | "lyricsMode" | "vocal_language">;
@@ -34,6 +35,17 @@ export function LyricsFields({ values, update, mode, modes, provider, autoModel,
     instrumental: t("instrumental"),
     "experimental-instrumental": de ? "Instrumental (experimentell)" : "Instrumental (experimental)",
   };
+
+  // Songaufbau-Vorlage: hängt die Abschnittsfolge an den bestehenden Text an.
+  const structureLabels: Record<StructureKey, string> = {
+    pop: "Pop",
+    ballad: de ? "Ballade" : "Ballad",
+    short: de ? "Kurzsong" : "Short song",
+  };
+  function applyStructure(key: StructureKey) {
+    const tags = structureTags(key, format.tags);
+    if (tags.length) update({ lyrics: appendStructure(values.lyrics, tags) });
+  }
 
   function insertSection(tag: string) {
     const field = textarea.current;
@@ -82,6 +94,17 @@ export function LyricsFields({ values, update, mode, modes, provider, autoModel,
         {de ? "Im Modellbrowser lässt sich das Sprachmodell im Expertenmodus ändern." : "Change the language model in the model browser in expert mode."}
       </p>}
       {mode === "custom" && <>
+        {format.tags.length > 0 && <label className="field">
+          <span className="lbl">{de ? "Songaufbau" : "Song structure"}</span>
+          <select name="song_structure" aria-label={de ? "Songaufbau-Vorlage" : "Song structure template"} value=""
+            onChange={event => {
+              const key = event.currentTarget.value as StructureKey;
+              if (key) applyStructure(key);
+            }}>
+            <option value="">{de ? "Vorlage wählen …" : "Choose a template …"}</option>
+            {(Object.keys(structureLabels) as StructureKey[]).map(key => <option key={key} value={key}>{structureLabels[key]}</option>)}
+          </select>
+        </label>}
         <textarea ref={textarea} name="lyrics" aria-label={t("lyrics")} aria-describedby={format.hint ? `${id}Format` : undefined}
           required rows={7} value={values.lyrics} placeholder={format.placeholder}
           onChange={event => update({ lyrics: event.currentTarget.value })} onBlur={event => {
