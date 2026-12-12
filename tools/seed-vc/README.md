@@ -10,7 +10,7 @@ brew install ffmpeg
 git clone https://github.com/Plachtaa/seed-vc ~/Tools/seed-vc
 cd ~/Tools/seed-vc
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+# Abhängigkeiten laut Anleitung im Seed-VC-Repo installieren (Datei und Befehl dort prüfen)
 ```
 
 Das erste Ausführen lädt die Modellgewichte von Hugging Face. Dafür braucht es eine Verbindung.
@@ -35,5 +35,5 @@ Wichtige Optionen:
 
 - Die Gesangsspur sollte ohne Hall und ohne Begleitung sein. Hall aus ACE wird sonst mit umgewandelt.
 - Die Referenz muss eine Aufnahme sein, deren Verwendung Ihnen erlaubt ist. Keine Stimmen echter Personen ohne Einwilligung.
-- Auf dem Mac läuft Seed-VC auf dem Prozessor und ist deshalb langsam. Mit 30 Diffusionsschritten dauert eine Minute Gesang einige Minuten.
+- Auf dem Mac läuft Seed-VC ohne Nvidia-Grafikkarte und ist deshalb langsamer. Wie lange eine Umwandlung dauert, habe ich nicht gemessen. Bitte einmal testen.
 - **Lizenz:** Die Lizenz von Seed-VC ist noch nicht geprüft. Eine Spiegelung nennt GPL-3.0. Prüfen Sie die Lizenz im Original-Repo, bevor Sie das Werkzeug weitergeben.
